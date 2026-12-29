@@ -34,3 +34,11 @@ def make_windows(df, L, H, cfg):
         y.append(target[i + L : i + L + H])
 
     return np.array(X), np.array(y)
+
+
+# Standardize all columns with the training period mean and standard deviation
+def normalize_data(df, df_train):
+    mean = df_train.mean()
+    std = df_train.std()
+
+    return (df - mean) / std, mean, std
