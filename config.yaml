@@ -17,3 +17,9 @@ experiment:
 models:
   ridge:
     alphas: [1, 10, 100, 1000, 10000, 100000, 1000000]
+  gru:
+    hidden_size: 64
+    lr: 0.001
+    batch_size: 64
+    epochs: 20
+    patience: 5
