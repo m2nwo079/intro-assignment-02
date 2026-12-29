@@ -13,3 +13,7 @@ results:
 experiment:
   input_lengths: [24, 168]
   horizons: [1, 24, 96]
+
+models:
+  ridge:
+    alphas: [1, 10, 100, 1000, 10000, 100000, 1000000]
