@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import pandas as pd
+import numpy as np
 
 def load_data(cfg):
     cache_path = Path(cfg["data"]["cache_path"])
@@ -21,3 +22,15 @@ def split_data(df, cfg):
     test_end = val_end + test_months * hours_per_month
 
     return df.iloc[:train_end], df.iloc[train_end:val_end], df.iloc[val_end:test_end]
+
+# Build sliding windows within a single period so no window crosses into another
+def make_windows(df, L, H, cfg):
+    values = df.to_numpy()
+    target = df[cfg["data"]["target"]].to_numpy()
+
+    X, y = [], []
+    for i in range(len(df) - L - H + 1):
+        X.append(values[i : i + L])
+        y.append(target[i + L : i + L + H])
+
+    return np.array(X), np.array(y)
