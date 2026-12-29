@@ -1,0 +1,8 @@
+data:
+  url: https://raw.githubusercontent.com/zhouhaoyi/ETDataset/main/ETT-small/ETTh1.csv
+  cache_path: data/ETTh1.csv
+  target: OT
+
+split:
+  hours_per_month: 720
+  months: [12, 4, 4]
