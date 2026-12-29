@@ -6,3 +6,6 @@ data:
 split:
   hours_per_month: 720
   months: [12, 4, 4]
+
+results:
+  figure_dir: results/figures
