@@ -9,3 +9,7 @@ split:
 
 results:
   figure_dir: results/figures
+
+experiment:
+  input_lengths: [24, 168]
+  horizons: [1, 24, 96]
